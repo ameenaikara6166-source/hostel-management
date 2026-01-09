@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hostel Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(120deg,#74ebd5,#ACB6E5);
+}
+.header{
+background:#2c3e50;
+color:white;
+padding:15px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+.header img{height:50px;border-radius:10px}
+.container{width:95%;margin:auto}
+.card{
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 15px 25px rgba(0,0,0,.2);
+margin-top:20px;
+}
+button,input[type=submit]{
+background:linear-gradient(120deg,#667eea,#764ba2);
+border:none;color:white;padding:8px 14px;border-radius:10px;cursor:pointer;
+}
+button:hover,input[type=submit]:hover{transform:scale(1.05)}
+.approve{background:linear-gradient(120deg,#11998e,#38ef7d)}
+.reject{background:linear-gradient(120deg,#eb3349,#f45c43)}
+.pending{color:orange;font-weight:bold}
+.approved{color:green;font-weight:bold}
+.rejected{color:red;font-weight:bold}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th{background:#667eea;color:white;padding:10px}
+td{padding:10px;border:1px solid #ddd}
+.logout{color:#ff7675}
+.hero{
+display:flex;gap:20px;margin-top:20px
+}
+.hero img{
+width:50%;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.3)
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>🏨 Hostel Management System</h2>
+<div>Welcome {{user}} | <a href="/logout" class="logout">Logout</a></div>
+</div>
+
+<div class="container">
+
+<div class="hero">
+<img src="{{ url_for('static', filename='images/hostel1.jpg') }}">
+<img src="{{ url_for('static', filename='images/hostel2.jpg') }}">
+</div>
+
+<div class="card">
+
+{% if role=='student' %}
+<form method="POST" action="/add_room">
+Room No <input name="room_no" required>
+Block 
+<select name="block">
+<option>A</option><option>B</option><option>C</option>
+</select>
+<input type="submit" value="Request Room">
+</form>
+{% endif %}
+
+<table>
+<tr>
+<th>ID</th><th>Name</th><th>Room</th><th>Block</th><th>Status</th><th>Time</th><th>Action</th>
+</tr>
+
+{% for r in rooms %}
+<tr>
+<td>{{r[0]}}</td>
+<td>{{r[1]}}</td>
+<td>{{r[2]}}</td>
+<td>{{r[3]}}</td>
+<td class="{{r[4]|lower}}">{{r[4]}}</td>
+<td>{{r[5]}}</td>
+<td>
+{% if role=='admin' %}
+<a href="/approve/{{r[0]}}"><button class="approve">Approve</button></a>
+<a href="/reject/{{r[0]}}"><button class="reject">Reject</button></a>
+<a href="/edit_page/{{r[0]}}"><button>Edit</button></a>
+{% endif %}
+<a href="/delete/{{r[0]}}"><button>Delete</button></a>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+</div>
+</body>
+</html>
